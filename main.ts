@@ -56,6 +56,14 @@ function checkRecipe(text: string): void {
   if (!text.includes("3)")) {
     throw new Error("recipe needs three tips");
   }
+  // A beginner needs heat levels and times, not just ingredients:
+  // the steps must name HIGH heat and at least one cooking time.
+  if (!text.includes("HIGH")) {
+    throw new Error("recipe names no heat level for its steps");
+  }
+  if (!text.includes("min")) {
+    throw new Error("recipe names no cooking time for its steps");
+  }
 }
 
 checkRecipe(RECIPE);
